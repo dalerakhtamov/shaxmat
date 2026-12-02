@@ -304,7 +304,7 @@ function play(m) {
 }
 
 // ---------- animatsiyalar ----------
-const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches || !getSettings().anim;
 
 function animateMove(m, captured, mover) {
   if (reduceMotion()) return;
@@ -574,6 +574,77 @@ function showProfile() {
   };
 }
 
+// ---------- sozlamalar ----------
+const BOARDS = {
+  klassik:  { n: "Klassik",  l: "#f0dfb8", d: "#a07850" },
+  yashil:   { n: "Yashil",   l: "#eeeed2", d: "#769656" },
+  okean:    { n: "Okean",    l: "#dee3e6", d: "#7f9cb0" },
+  binafsha: { n: "Binafsha", l: "#ece4f3", d: "#8e75b2" },
+  grafit:   { n: "Grafit",   l: "#dcdcdc", d: "#666b73" },
+  yoqut:    { n: "Yoqut",    l: "#f4ddd0", d: "#b4574b" },
+};
+const PIECE_SETS = {
+  klassik: { n: "Klassik", wf: "#fdfaf2", ws: "#16130d", wd: "#16130d", bf: "#1b1916", bs: "#000000", bd: "#f0e8d4" },
+  oltin:   { n: "Oltin",   wf: "#f7e4a0", ws: "#4d3a07", wd: "#4d3a07", bf: "#2b2112", bs: "#120c02", bd: "#e5bf4a" },
+  muz:     { n: "Muz",     wf: "#eaf5ff", ws: "#0b2a4a", wd: "#0b2a4a", bf: "#16314f", bs: "#04101e", bd: "#a9d6ff" },
+  qizil:   { n: "Yoqut",   wf: "#fff1ee", ws: "#5a1410", wd: "#5a1410", bf: "#5a1a16", bs: "#240705", bd: "#ffb9ad" },
+};
+const SET_KEY = "shaxmat.settings";
+const defSettings = () => ({ board: "klassik", pieces: "klassik", coords: true, anim: true, hints: true });
+function getSettings() {
+  try { return { ...defSettings(), ...(JSON.parse(localStorage.getItem(SET_KEY)) || {}) }; } catch { return defSettings(); }
+}
+function setThemeVars(el, b, ps) {
+  el.style.setProperty("--light", b.l); el.style.setProperty("--dark", b.d);
+  for (const k of ["wf", "ws", "wd", "bf", "bs", "bd"]) el.style.setProperty("--" + k, ps[k]);
+}
+function applySettings() {
+  const s = getSettings();
+  setThemeVars(document.documentElement, BOARDS[s.board] || BOARDS.klassik, PIECE_SETS[s.pieces] || PIECE_SETS.klassik);
+  document.body.classList.toggle("no-coords", !s.coords);
+  document.body.classList.toggle("no-anim", !s.anim);
+  document.body.classList.toggle("no-hints", !s.hints);
+}
+function updateSetting(key, val) {
+  const s = getSettings(); s[key] = val;
+  localStorage.setItem(SET_KEY, JSON.stringify(s));
+  applySettings();
+}
+
+function showSettings() {
+  show("settings");
+  const s = getSettings();
+  const swatch = (b, ps) => { // mini taxta namunasi
+    return `<div class="board mini sw" style="--light:${b.l};--dark:${b.d}"></div>`;
+  };
+  $("#st-main").innerHTML = `
+    <header class="pz-head"><div><span class="eyebrow">SOZLAMALAR</span><h1 class="serif">Ko'rinish va o'yin</h1><p class="muted">Taxta va donalar dizaynini o'zingizga moslang. O'zgarishlar darhol saqlanadi.</p></div></header>
+    <div class="st-layout">
+      <div class="st-options">
+        <div class="panel"><h3 class="serif">Taxta dizayni</h3>
+          <div class="opt-grid" id="opt-board">${Object.entries(BOARDS).map(([k, b]) => `<button class="opt${k === s.board ? " on" : ""}" data-k="${k}">${swatch(b)}<b>${b.n}</b><span class="tick">✓</span></button>`).join("")}</div></div>
+        <div class="panel"><h3 class="serif">Donalar rangi</h3>
+          <div class="opt-grid four" id="opt-pieces">${Object.entries(PIECE_SETS).map(([k, p]) => `<button class="opt${k === s.pieces ? " on" : ""}" data-k="${k}"><div class="pset" style="--wf:${p.wf};--ws:${p.ws};--wd:${p.wd};--bf:${p.bf};--bs:${p.bs};--bd:${p.bd};background:${BOARDS[s.board].d}"><span class="pc w">${pieceSVG("wN")}</span><span class="pc b">${pieceSVG("bQ")}</span></div><b>${p.n}</b><span class="tick">✓</span></button>`).join("")}</div></div>
+        <div class="panel"><h3 class="serif">Qo'shimcha</h3>
+          ${[["coords", "Koordinatalarni ko'rsatish", "Taxta chetida harf va raqamlar"], ["hints", "Yurish ko'rsatkichlari", "Tanlangan donaning mumkin bo'lgan yurishlari"], ["anim", "Animatsiyalar", "Dona sirpanishi va sahifa effektlari"]].map(([k, t, d]) =>
+            `<label class="switch-row"><div><b>${t}</b><small>${d}</small></div><span class="switch"><input type="checkbox" data-sw="${k}" ${s[k] ? "checked" : ""}><i></i></span></label>`).join("")}
+        </div>
+        <button class="btn ghost" id="st-reset">Standart holatga qaytarish</button>
+      </div>
+      <div class="st-preview panel"><h3 class="serif">Ko'rinish</h3><div class="board" id="st-board"></div><small class="muted">Namuna: ot yurishlari ko'rsatilgan</small></div>
+    </div>`;
+  const drawPreview = () => {
+    const st = parseFEN("r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 1");
+    const from = sqIdx("f3");
+    drawBoard($("#st-board"), st, { sel: from, targets: legal(st).filter(m => m.from === from), last: { from: sqIdx("f1"), to: sqIdx("c4") } });
+  };
+  drawPreview();
+  $$("#opt-board .opt").forEach(b => b.onclick = () => { updateSetting("board", b.dataset.k); $$("#opt-board .opt").forEach(x => x.classList.toggle("on", x === b)); $$("#opt-pieces .pset").forEach(x => (x.style.background = BOARDS[b.dataset.k].d)); drawPreview(); });
+  $$("#opt-pieces .opt").forEach(b => b.onclick = () => { updateSetting("pieces", b.dataset.k); $$("#opt-pieces .opt").forEach(x => x.classList.toggle("on", x === b)); drawPreview(); });
+  $$("[data-sw]").forEach(c => c.onchange = () => { updateSetting(c.dataset.sw, c.checked); drawPreview(); });
+  $("#st-reset").onclick = () => { localStorage.removeItem(SET_KEY); applySettings(); showSettings(); toast("Standart sozlamalar tiklandi"); };
+}
+
 // ---------- modal ----------
 function openModal(html) { $("#modal-box").innerHTML = html; $("#modal").classList.remove("hidden"); }
 function closeModal() { $("#modal").classList.add("hidden"); }
@@ -594,7 +665,7 @@ document.addEventListener("click", e => {
   const go = e.target.closest("[data-go]");
   if (go) {
     if (!G.over && !G.puzzle && !$("#game").classList.contains("hidden") && G.hist.length && !confirm("O'yindan chiqasizmi?")) return;
-    go.dataset.go === "puzzles" ? showPuzzles() : go.dataset.go === "profile" ? showProfile() : show(go.dataset.go);
+    go.dataset.go === "puzzles" ? showPuzzles() : go.dataset.go === "profile" ? showProfile() : go.dataset.go === "settings" ? showSettings() : show(go.dataset.go);
   }
   if (e.target.closest("[data-soon]")) toast("Tez orada qo'shiladi");
   const mode = e.target.closest(".mode");
@@ -647,6 +718,7 @@ $("#chat-form").onsubmit = e => {
 };
 
 // lobbidagi mini taxta
+applySettings();
 refreshProfileUI();
 renderRecent();
 { // lobbidagi kunlik masala
