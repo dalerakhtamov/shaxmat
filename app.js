@@ -58,7 +58,7 @@ function toast(msg) {
 function show(view) {
   $$(".view").forEach(v => v.classList.add("hidden"));
   $("#" + view).classList.remove("hidden");
-  if (view === "lobby") { stopTick(); renderRecent(); }
+  if (view === "lobby") { stopTick(); renderRecent(); refreshProfileUI(); }
 }
 const fmt = ms => {
   if (ms > 0 && ms < 10000) return "00:0" + (ms / 1000).toFixed(1);
@@ -473,6 +473,17 @@ function refreshProfileUI() {
   $$(".me-name").forEach(e => (e.textContent = p.name));
   $$(".me-av").forEach(e => (e.textContent = initials(p.name)));
   $$(".my-rating").forEach(e => (e.textContent = p.rating));
+  // bosh sahifa statistikasi
+  if ($("#hs-rating")) {
+    const g = p.games;
+    let cur = 0;
+    for (let i = g.length - 1; i >= 0 && g[i].res === "win"; i--) cur++;
+    const puz = LEVEL_KEYS.reduce((a, k) => a + (solvedMap()[k] || []).filter(i => i < PUZZLES[k].length).length, 0);
+    $("#hs-rating").textContent = p.rating;
+    $("#hs-wins").textContent = g.filter(x => x.res === "win").length;
+    $("#hs-streak").textContent = cur;
+    $("#hs-puz").textContent = puz;
+  }
 }
 
 function renderRecent() {
@@ -719,6 +730,11 @@ $("#chat-form").onsubmit = e => {
 
 // lobbidagi mini taxta
 applySettings();
+$("#art-king").innerHTML = pieceSVG("wK"); $("#art-knight").innerHTML = pieceSVG("bN"); $("#art-pawn").innerHTML = pieceSVG("wP");
+{ // "onlayn" hisoblagichi biroz o'zgarib turadi
+  let n = 12480;
+  setInterval(() => { n += Math.round(Math.random() * 40 - 20); $("#online-n").textContent = n.toLocaleString("ru-RU"); }, 3500);
+}
 refreshProfileUI();
 renderRecent();
 { // lobbidagi kunlik masala

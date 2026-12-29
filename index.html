@@ -28,33 +28,47 @@
 
   <main class="lobby-main">
     <header class="lobby-head">
+      <span class="online-pill"><i></i><b id="online-n">12 480</b> o'yinchi onlayn</span>
       <button class="icon-btn" data-soon>🔔</button>
     </header>
 
     <div class="hero">
       <div class="hero-text">
         <span class="eyebrow">O'YIN XONASI</span>
-        <h2 class="serif">Har bir yurish —<br>san'at asari</h2>
+        <h2 class="serif">Har bir yurish —<br><em>san'at asari</em></h2>
         <p>Real o'yinchilar bilan reytingli bellashing yoki kompyuterga qarshi mashq qiling.</p>
         <div class="btn-row">
           <button class="btn gold" id="btn-play">O'yin boshlash &nbsp;→</button>
           <button class="btn ghost" id="btn-friend">Do'st bilan</button>
         </div>
+        <div class="hero-stats">
+          <div><b id="hs-rating">1888</b><small>Reyting</small></div>
+          <div><b id="hs-wins">0</b><small>G'alabalar</small></div>
+          <div><b id="hs-streak">0</b><small>Seriya</small></div>
+          <div><b id="hs-puz">0</b><small>Masalalar</small></div>
+        </div>
       </div>
-      <div class="hero-piece">♚</div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-board"></div>
+        <span class="art-piece king pc w" id="art-king"></span>
+        <span class="art-piece knight pc b" id="art-knight"></span>
+        <span class="art-piece pawn pc w" id="art-pawn"></span>
+        <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i>
+      </div>
     </div>
 
+    <div class="section-head"><h3 class="serif">Tezkor o'yin</h3><small class="muted">Vaqtni tanlang, qolganini biz hal qilamiz</small></div>
     <div class="modes">
-      <button class="mode" data-t="1" data-i="0" data-n="Bullet"><i>⚡</i><div><b>Bullet</b><small>1 daqiqa</small></div></button>
-      <button class="mode" data-t="5" data-i="0" data-n="Blitz"><i>◔</i><div><b>Blitz</b><small>5 daqiqa</small></div></button>
-      <button class="mode" data-t="10" data-i="0" data-n="Rapid"><i>⧗</i><div><b>Rapid</b><small>10 daqiqa</small></div></button>
-      <button class="mode" data-t="30" data-i="0" data-n="Klassik"><i>♖</i><div><b>Klassik</b><small>30 daqiqa</small></div></button>
+      <button class="mode" data-t="1" data-i="0" data-n="Bullet"><i>⚡</i><b>Bullet</b><small>1 daqiqa</small><p>Chaqmoqdek tez</p></button>
+      <button class="mode" data-t="5" data-i="0" data-n="Blitz"><i>◔</i><b>Blitz</b><small>5 daqiqa</small><p>Eng mashhur format</p></button>
+      <button class="mode" data-t="10" data-i="0" data-n="Rapid"><i>⧗</i><b>Rapid</b><small>10 daqiqa</small><p>O'ylab o'ynang</p></button>
+      <button class="mode" data-t="30" data-i="0" data-n="Klassik"><i>♖</i><b>Klassik</b><small>30 daqiqa</small><p>Chuqur strategiya</p></button>
     </div>
 
     <div class="section-head"><h3 class="serif">Yaqinlashayotgan turnirlar</h3><a data-soon>Barchasi</a></div>
     <div class="tourneys">
-      <div class="tcard"><div class="date"><small>DEK</small><b>07</b></div><div class="tinfo"><b>Shanba blitz arenasi</b><small>32 / 64 o'yinchi · 3+2</small></div><button class="btn small" data-soon>Qatnashish</button></div>
-      <div class="tcard"><div class="date"><small>DEK</small><b>07</b></div><div class="tinfo"><b>Haftalik rapid kubogi</b><small>Boshlanishi 20:00 · 10+5</small></div><button class="btn small" data-soon>Qatnashish</button></div>
+      <div class="tcard"><div class="date"><small>DEK</small><b>07</b></div><div class="tinfo"><b>Shanba blitz arenasi</b><small>32 / 64 o'yinchi · 3 daqiqa</small><div class="bar"><i style="width:50%"></i></div></div><button class="btn small" data-soon>Qatnashish</button></div>
+      <div class="tcard"><div class="date"><small>DEK</small><b>07</b></div><div class="tinfo"><b>Haftalik rapid kubogi</b><small>Boshlanishi 20:00 · 10 daqiqa</small><div class="bar"><i style="width:78%"></i></div></div><button class="btn small" data-soon>Qatnashish</button></div>
     </div>
 
     <div class="recent">
@@ -65,7 +79,7 @@
 
   <aside class="lobby-right">
     <div class="panel">
-      <div class="section-head"><span class="eyebrow">KUNLIK MASALA</span></div>
+      <div class="section-head"><span class="eyebrow">✦ KUNLIK MASALA</span><span class="chip">Bugun</span></div>
       <div class="board mini" id="puzzle-board"></div>
       <h4 class="serif" id="pz-daily-title">—</h4>
       <small class="muted" id="pz-daily-sub"></small>
