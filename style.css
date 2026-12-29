@@ -413,3 +413,17 @@ body{background:radial-gradient(1100px 600px at 75% -10%,rgba(217,177,59,.10),tr
 .leaders li:nth-child(3) i{background:linear-gradient(160deg,#e0a171,#a8683a);color:#1d1005}
 .leaders li em{font-weight:600;color:var(--text)}
 @media (max-width:1150px){.hero-art{display:none}.hero-stats{flex-wrap:wrap}}
+
+/* ================= O'YINNI QAYTA KO'RISH ================= */
+.replay{display:none;flex-direction:column;gap:8px}
+.replay-info{text-align:center;color:var(--gold);font-weight:600}
+.replay-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#game.reviewing .replay{display:flex}
+#game.reviewing .actions,#game.reviewing .chat,#game.reviewing .tab[data-tab="chat"],#game.reviewing .tc,#game.reviewing .clock{display:none}
+#game.reviewing .tabs{grid-template-columns:repeat(2,1fr)}
+#game.reviewing .mv[data-ply]{cursor:pointer}
+.rrow[data-game],.gr[data-game]{cursor:pointer;transition:background .2s}
+.rrow[data-game]:hover,.gr[data-game]:hover{background:rgba(217,177,59,.08)}
+#btn-history{cursor:pointer}
+.history{max-height:50vh;overflow:auto;margin:14px 0;text-align:left;width:min(520px,80vw)}
+.history .gr{padding:10px 6px}

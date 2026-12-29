@@ -72,7 +72,7 @@
     </div>
 
     <div class="recent">
-      <div class="section-head"><h3 class="serif">So'nggi o'yinlar</h3><a data-soon>Tarix</a></div>
+      <div class="section-head"><h3 class="serif">So'nggi o'yinlar</h3><a id="btn-history">Barchasi</a></div>
       <div id="recent-rows"></div>
     </div>
   </main>
@@ -180,6 +180,18 @@
 
       <div class="tabpane" id="pane-moves"><div class="movelist" id="movelist"></div></div>
       <div class="tabpane hidden" id="pane-analysis"><div class="analysis" id="analysis"></div></div>
+
+      <div class="replay">
+        <p class="replay-info" id="replay-info"></p>
+        <div class="replay-btns">
+          <button class="act" id="r-first" title="Boshiga"><i>⏮︎</i>Boshi</button>
+          <button class="act" id="r-prev" title="Oldingi (←)"><i>◀︎</i>Oldingi</button>
+          <button class="act" id="r-play" title="Avtomatik (probel)"><i>▶︎</i>Ijro</button>
+          <button class="act" id="r-next" title="Keyingi (→)"><i>▶︎▏</i>Keyingi</button>
+          <button class="act" id="r-last" title="Oxiriga"><i>⏭︎</i>Oxiri</button>
+          <button class="act" id="r-flip"><i>⇅</i>Aylantirish</button>
+        </div>
+      </div>
 
       <div class="actions">
         <button class="act" id="a-resign"><i>⚑</i>Taslim</button>

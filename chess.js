@@ -146,7 +146,7 @@ function san(st, m) {
     if (p[1] === "P") s = (cap ? FILES[m.from & 7] + "x" : "") + sqName(m.to) + (m.promo ? "=" + m.promo : "");
     else {
       let dis = "";
-      const others = legal(st).filter(o => o !== m && st.b[o.from] === p && o.to === m.to);
+      const others = legal(st).filter(o => o.from !== m.from && st.b[o.from] === p && o.to === m.to);
       if (others.length) {
         if (others.every(o => (o.from & 7) !== (m.from & 7))) dis = FILES[m.from & 7];
         else if (others.every(o => (o.from >> 3) !== (m.from >> 3))) dis = 8 - (m.from >> 3);

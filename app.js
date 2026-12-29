@@ -123,6 +123,7 @@ function askTime(opts) {
 
 function newGame({ mode = "ai", minutes = 5, inc = 3, name = "Blitz", fen = START_FEN, puzzle = false, level = "orta", pz = null } = {}) {
   clearInterval(tickTimer);
+  leaveReview();
   const st = parseFEN(fen);
   const me = puzzle ? st.turn : mode === "ai" ? (Math.random() < 0.5 ? "w" : "b") : "w"; // tasodifiy rang
   Object.assign(G, {
@@ -193,14 +194,17 @@ function renderClocks() {
 }
 function renderMoves() {
   const el = $("#movelist");
+  const list = G.review ? G.full : G.hist; // qayta ko'rishda barcha yurishlar ko'rinadi
   let html = "";
-  for (let i = 0; i < G.hist.length; i += 2) {
-    const a = G.hist[i], b = G.hist[i + 1];
+  for (let i = 0; i < list.length; i += 2) {
+    const a = list[i], b = list[i + 1];
     const cur = n => (n === G.hist.length - 1 ? " cur" : "");
-    html += `<span class="n">${i / 2 + 1}.</span><span class="mv${cur(i)}">${a.san}</span><span class="mv${b ? cur(i + 1) : ""}">${b ? b.san : ""}</span>`;
+    html += `<span class="n">${i / 2 + 1}.</span><span class="mv${cur(i)}" data-ply="${i + 1}">${a.san}</span><span class="mv${b ? cur(i + 1) : ""}"${b ? ` data-ply="${i + 2}"` : ""}>${b ? b.san : ""}</span>`;
   }
   el.innerHTML = html || `<p class="muted empty">Hali yurish qilinmadi. Oq boshlaydi.</p>`;
-  el.scrollTop = el.scrollHeight;
+  if (!G.review) el.scrollTop = el.scrollHeight;
+  else if (!G.hist.length) el.scrollTop = 0;
+  else el.querySelector(".cur")?.scrollIntoView({ block: "nearest" });
 }
 function renderEval() {
   const cp = evaluate(G.st);
@@ -218,7 +222,7 @@ function renderAnalysis() {
   let mat = { w: 0, b: 0 };
   G.st.b.forEach(p => { if (p && p[1] !== "K") mat[p[0]] += VAL[p[1]] / 100; });
   let hint = "—";
-  if (!G.over) { const bm = bestMove(G.st, 2); if (bm.move) hint = san(G.st, bm.move); }
+  if (!G.over || G.review) { const bm = bestMove(G.st, 2); if (bm.move) hint = san(G.st, bm.move); }
   $("#analysis").innerHTML = `
     <div class="stat"><small>Baho</small><b>${cp >= 0 ? "+" : ""}${(cp / 100).toFixed(1)}</b></div>
     <div class="stat"><small>Material (oq / qora)</small><b>${mat.w} / ${mat.b}</b></div>
@@ -368,7 +372,7 @@ function finish(text, kind) {
   const title = kind === "win" ? "G'alaba" : kind === "lose" ? "Mag'lubiyat" : "Durang";
   let ratingLine = "";
   if (G.mode === "ai" && !G.puzzle) {
-    const delta = recordGame(kind);
+    const delta = recordGame(kind, text);
     ratingLine = `<p class="delta ${delta >= 0 ? "up" : "down"}">Reyting ${delta >= 0 ? "+" : "−"}${Math.abs(delta)} → <b>${getProfile().rating}</b></p>`;
   }
   openModal(`<span class="trophy ${kind}">${kind === "win" ? "♔" : kind === "lose" ? "♚" : "½"}</span><h3 class="serif">${title}</h3><p class="muted">${text}</p>${ratingLine}
@@ -454,14 +458,14 @@ const saveProfile = p => localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
 const initials = n => { const w = n.trim().split(/\s+/); return ((w.length > 1 ? w[0][0] + w[1][0] : n.trim().slice(0, 2)) || "?").toUpperCase(); };
 const RES = { win: ["G'alaba", "win"], lose: ["Mag'lubiyat", "lose"], draw: ["Durang", "draw"] };
 
-function recordGame(res) {
+function recordGame(res, text) {
   const p = getProfile(), L = LEVELS[G.level];
   const S = { win: 1, draw: 0.5, lose: 0 }[res];
   const E = 1 / (1 + Math.pow(10, (L.rating - p.rating) / 400));
   const delta = Math.round(32 * (S - E));
   p.rating += delta;
   p.ratings = [...p.ratings, p.rating].slice(-60);
-  p.games = [...p.games, { ts: Date.now(), res, level: G.level, color: G.me, minutes: G.minutes, plies: G.hist.length, delta }].slice(-200);
+  p.games = [...p.games, { ts: Date.now(), res, level: G.level, color: G.me, minutes: G.minutes, plies: G.hist.length, delta, text, moves: G.hist.map(h => h.m) }].slice(-200);
   saveProfile(p);
   refreshProfileUI();
   return delta;
@@ -490,7 +494,7 @@ function renderRecent() {
   const g = getProfile().games.slice(-3).reverse();
   $("#recent-rows").innerHTML = g.length ? g.map(x => {
     const [label, cls] = RES[x.res];
-    return `<div class="rrow"><span class="avatar">AK</span><b>Alisher K.</b><small>${timeName(x.minutes)} ${x.minutes} daqiqa · ${Math.ceil(x.plies / 2)} yurish · ${LEVELS[x.level].label}</small><em class="tag ${cls}">${label}</em><span class="${x.delta > 0 ? "pos" : x.delta < 0 ? "neg" : ""}">${x.delta > 0 ? "+" : x.delta < 0 ? "−" : ""}${Math.abs(x.delta)}</span></div>`;
+    return `<div class="rrow" data-game="${x.ts}" title="O'yinni ko'rish"><span class="avatar">AK</span><b>Alisher K.</b><small>${timeName(x.minutes)} ${x.minutes} daqiqa · ${Math.ceil(x.plies / 2)} yurish · ${LEVELS[x.level].label}</small><em class="tag ${cls}">${label}</em><span class="${x.delta > 0 ? "pos" : x.delta < 0 ? "neg" : ""}">${x.delta > 0 ? "+" : x.delta < 0 ? "−" : ""}${Math.abs(x.delta)}</span></div>`;
   }).join("") : `<p class="muted empty-note">Hali o'yin o'ynalmagan. Birinchi o'yinni boshlang!</p>`;
 }
 
@@ -543,7 +547,7 @@ function showProfile() {
   ];
   const rows = g.slice(-8).reverse().map(x => {
     const [label, cls] = RES[x.res];
-    return `<div class="gr"><span class="dot-c ${x.color}"></span><b>${LEVELS[x.level].label}</b><small>${x.minutes} daqiqa · ${Math.ceil(x.plies / 2)} yurish</small><em class="tag ${cls}">${label}</em><span class="${x.delta > 0 ? "pos" : x.delta < 0 ? "neg" : ""}">${x.delta > 0 ? "+" : x.delta < 0 ? "−" : ""}${Math.abs(x.delta)}</span></div>`;
+    return `<div class="gr" data-game="${x.ts}" title="O'yinni ko'rish"><span class="dot-c ${x.color}"></span><b>${LEVELS[x.level].label}</b><small>${x.minutes} daqiqa · ${Math.ceil(x.plies / 2)} yurish</small><em class="tag ${cls}">${label}</em><span class="${x.delta > 0 ? "pos" : x.delta < 0 ? "neg" : ""}">${x.delta > 0 ? "+" : x.delta < 0 ? "−" : ""}${Math.abs(x.delta)}</span></div>`;
   }).join("") || `<p class="muted empty-note">O'yinlar tarixi bo'sh.</p>`;
 
   $("#pf-main").innerHTML = `
@@ -584,6 +588,97 @@ function showProfile() {
     localStorage.removeItem(PROFILE_KEY); localStorage.removeItem("shaxmat.solved"); refreshProfileUI(); showProfile(); toast("Profil tozalandi");
   };
 }
+
+// ---------- o'yinlar tarixi va qayta ko'rish ----------
+let replayTimer = null;
+const fmtDate = ts => { const d = new Date(ts), p = n => String(n).padStart(2, "0"); return `${p(d.getDate())}.${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+
+function showHistory() {
+  const games = getProfile().games.slice().reverse();
+  const rows = games.map(x => {
+    const [label, cls] = RES[x.res];
+    return `<div class="gr" data-game="${x.ts}"><span class="dot-c ${x.color}"></span><b>${LEVELS[x.level].label}</b><small>${fmtDate(x.ts)} · ${x.minutes} daqiqa · ${Math.ceil(x.plies / 2)} yurish</small><em class="tag ${cls}">${label}</em><span class="${x.delta > 0 ? "pos" : x.delta < 0 ? "neg" : ""}">${x.delta > 0 ? "+" : x.delta < 0 ? "−" : ""}${Math.abs(x.delta)}</span></div>`;
+  }).join("") || `<p class="muted empty-note">Hali o'yin o'ynalmagan.</p>`;
+  openModal(`<h3 class="serif">O'yinlar tarixi</h3><p class="muted">Ko'rish uchun o'yinni bosing</p><div class="history">${rows}</div><button class="btn ghost" id="h-close">Yopish</button>`);
+  $("#h-close").onclick = closeModal;
+}
+
+function reviewGame(ts) {
+  const x = getProfile().games.find(g => g.ts === ts);
+  if (!x) return;
+  if (!x.moves || !x.moves.length) return toast("Bu o'yinning yurishlari saqlanmagan");
+  closeModal();
+  clearInterval(tickTimer);
+  leaveReview();
+  let st = parseFEN(START_FEN);
+  const full = x.moves.map(m => {
+    const before = st, notation = san(before, m);
+    st = apply(before, m);
+    return { san: notation, m, before, after: st };
+  });
+  const me = x.color;
+  Object.assign(G, {
+    review: true, full, start: parseFEN(START_FEN), st: parseFEN(START_FEN), mode: "review", puzzle: false,
+    level: x.level, me, flipped: me === "b", hist: [], sel: -1, targets: [], last: null, hint: -1,
+    over: true, pending: null, clocks: { w: 0, b: 0 },
+  });
+  const prof = getProfile();
+  $("#g-title").textContent = `O'yinni ko'rish · ${fmtDate(x.ts)}`;
+  $("#g-sub").textContent = `${x.minutes} DAQIQA · ${LEVELS[x.level].label.toUpperCase()}`;
+  $("#top-av").textContent = "AK"; $("#top-name").textContent = "Alisher K."; $("#top-rt").textContent = "● " + LEVELS[x.level].rating;
+  $("#bot-name").textContent = prof.name; $("#bot-av").textContent = initials(prof.name);
+  $("#bot-rt").textContent = me === "w" ? "○ Oq" : "● Qora";
+  $("#replay-info").textContent = `${RES[x.res][0]}${x.text ? " — " + x.text : ""}`;
+  $("#game").classList.add("reviewing");
+  setTab("moves");
+  show("game");
+  render();
+}
+
+// n — nechta yurish qilingan holat
+function goPly(n) {
+  if (!G.review) return;
+  n = Math.max(0, Math.min(G.full.length, n));
+  const forward = n === G.hist.length + 1;
+  G.hist = G.full.slice(0, n);
+  G.st = n ? G.full[n - 1].after : G.start;
+  G.last = n ? G.full[n - 1].m : null;
+  render();
+  if (forward) animateMove(G.last, G.st.captured, G.full[n - 1].before.turn);
+}
+function stopReplay() {
+  clearInterval(replayTimer); replayTimer = null;
+  $("#r-play").innerHTML = "<i>▶︎</i>Ijro";
+}
+function toggleReplay() {
+  if (replayTimer) return stopReplay();
+  if (G.hist.length === G.full.length) goPly(0);
+  $("#r-play").innerHTML = "<i>⏸︎</i>To'xtat";
+  replayTimer = setInterval(() => {
+    if (!G.review || $("#game").classList.contains("hidden") || G.hist.length >= G.full.length) return stopReplay();
+    goPly(G.hist.length + 1);
+  }, 900);
+}
+function leaveReview() {
+  stopReplay();
+  G.review = false;
+  $("#game").classList.remove("reviewing");
+}
+$("#r-first").onclick = () => { stopReplay(); goPly(0); };
+$("#r-prev").onclick = () => { stopReplay(); goPly(G.hist.length - 1); };
+$("#r-next").onclick = () => { stopReplay(); goPly(G.hist.length + 1); };
+$("#r-last").onclick = () => { stopReplay(); goPly(G.full.length); };
+$("#r-play").onclick = toggleReplay;
+$("#r-flip").onclick = () => { G.flipped = !G.flipped; render(); };
+$("#btn-history").onclick = showHistory;
+$("#movelist").onclick = e => { const p = e.target.closest("[data-ply]"); if (p && G.review) { stopReplay(); goPly(+p.dataset.ply); } };
+document.addEventListener("click", e => { const row = e.target.closest("[data-game]"); if (row) reviewGame(+row.dataset.game); });
+document.addEventListener("keydown", e => {
+  if (!G.review || $("#game").classList.contains("hidden") || e.target.tagName === "INPUT") return;
+  if (e.key === "ArrowLeft") { stopReplay(); goPly(G.hist.length - 1); }
+  else if (e.key === "ArrowRight") { stopReplay(); goPly(G.hist.length + 1); }
+  else if (e.key === " " && e.target.tagName !== "BUTTON") { e.preventDefault(); toggleReplay(); }
+});
 
 // ---------- sozlamalar ----------
 const BOARDS = {
