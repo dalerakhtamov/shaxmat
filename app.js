@@ -3,26 +3,27 @@ const $$ = s => [...document.querySelectorAll(s)];
 const GLYPH = { K: "♚", Q: "♛", R: "♜", B: "♝", N: "♞", P: "♟" };
 const glyph = p => GLYPH[p[1]] + "︎";
 
-// ---------- klassik (Staunton) donalar: SVG ----------
-const PLATE = `<rect x="10" y="37" width="25" height="3.5" rx="1.3"/>`;
-const FOOT = `<path d="M12.5 37 C12.5 33.5 16 32.5 17.5 29.5 L27.5 29.5 C29 32.5 32.5 33.5 32.5 37Z"/>`;
+// ---------- Rux brendi: logo va donalar (brendbukdan) ----------
 const SHAPES = {
-  P: { body: `<circle cx="22.5" cy="11.5" r="6"/><path d="M17 19.5 H28 L26.6 23 H18.4Z"/><path d="M19 23 C19 28.5 15.5 30.5 13.5 34.5 C12.8 36 12.5 37 12.5 37 H32.5 S32.2 36 31.5 34.5 C29.5 30.5 26 28.5 26 23Z"/>${PLATE}`,
-       det: `<path d="M17.6 21.2 H27.4"/><path d="M15.2 34.3 H29.8"/>` },
-  R: { body: `<path d="M12 8.5 H16.5 V12 H19.8 V8.5 H25.2 V12 H28.5 V8.5 H33 V17 L30 19.8 H15 L12 17Z"/><path d="M15.6 19.8 L14.2 33 H30.8 L29.4 19.8Z"/><path d="M11.8 33 H33.2 V37 H11.8Z"/>${PLATE}`,
-       det: `<path d="M12 17 H33"/><path d="M14 31.5 H31"/>` },
-  B: { body: `<circle cx="22.5" cy="5.6" r="2.4"/><path d="M22.5 7.5 C27.5 11.5 29 15 29 18 C29 20.5 26.3 22 22.5 22 C18.7 22 16 20.5 16 18 C16 15 17.5 11.5 22.5 7.5Z"/><path d="M15.5 22 H29.5 V25 H15.5Z"/><path d="M18.3 25 C18.3 29.5 16.3 31.5 14.3 34.3 H30.7 C28.7 31.5 26.7 29.5 26.7 25Z"/><path d="M11.8 34.3 H33.2 V37 H11.8Z"/>${PLATE}`,
-       det: `<path d="M22.5 12.5 L26 16.5"/><path d="M15.5 23.5 H29.5"/>` },
-  N: { body: `<path d="M12.5 37 C12.5 31 16 26 19 22 C16.5 22.8 15.2 24.8 12.3 25 C10.2 25 9.3 23 10.3 21.3 C11.5 19.3 14.2 16.3 15.2 13.5 L14.3 8 L18.7 10.2 C21 8 24 7.2 27 8.8 C32 11.5 34.5 17.5 33.5 25 C32.8 30 31.6 33 32.6 37Z"/>${PLATE.replace('y="37"','y="36.5"')}`,
-       det: `<path d="M23.5 10.5 C28 12.5 30.5 17.5 30 24"/><path d="M26 10 C30 12.5 32 17 31.5 22"/><path d="M17 33 C17.5 29 20 26 22.5 24.5"/><circle cx="17.6" cy="14.6" r="1.1" style="fill:var(--pd)"/><path d="M11.8 22.7 L13.5 22.4"/>` },
-  Q: { body: `<path d="M11 17 L15 29 H30 L34 17 L28.5 22.5 L28 12 L25 21 L22.5 9.5 L20 21 L17 12 L16.5 22.5Z"/><circle cx="11" cy="15.3" r="2.1"/><circle cx="17" cy="10.3" r="2.1"/><circle cx="22.5" cy="7.4" r="2.2"/><circle cx="28" cy="10.3" r="2.1"/><circle cx="34" cy="15.3" r="2.1"/>${FOOT}${PLATE}`,
-       det: `<path d="M15.2 31 H29.8"/><path d="M14 34.2 H31"/>` },
-  K: { body: `<path d="M20.8 2.5 H24.2 V5.2 H27 V8.5 H24.2 V11.5 H20.8 V8.5 H18 V5.2 H20.8Z"/><path d="M13 18.5 C13 14.5 17 12 22.5 12 C28 12 32 14.5 32 18.5 C32 21.5 30 23 29 24.5 L30 29.5 H15 L16 24.5 C15 23 13 21.5 13 18.5Z"/>${FOOT}${PLATE}`,
-       det: `<path d="M16 24.6 H29"/><path d="M15.2 31 H29.8"/><path d="M14 34.2 H31"/><path d="M22.5 13 V21"/>` },
+  P: `M22.33 8.77C22.5 8.77 22.66 8.78 22.83 8.79C22.99 8.8 23.15 8.81 23.31 8.84C23.48 8.86 23.64 8.88 23.8 8.92C23.96 8.95 24.12 8.98 24.28 9.03C24.43 9.07 24.59 9.12 24.74 9.17C24.9 9.22 25.05 9.28 25.2 9.34C25.36 9.41 25.5 9.47 25.65 9.55C25.8 9.62 25.94 9.69 26.08 9.78C26.23 9.86 26.36 9.95 26.5 10.04C26.64 10.13 26.77 10.22 26.9 10.32C27.03 10.42 27.15 10.53 27.28 10.63C27.4 10.74 27.52 10.85 27.64 10.97C27.75 11.08 27.86 11.2 27.97 11.33C28.08 11.45 28.18 11.58 28.28 11.71C28.38 11.84 28.48 11.97 28.57 12.11C28.66 12.24 28.75 12.38 28.83 12.52C28.91 12.66 28.99 12.81 29.06 12.95C29.13 13.1 29.2 13.25 29.26 13.4C29.32 13.55 29.38 13.71 29.43 13.86C29.49 14.02 29.53 14.17 29.58 14.33C29.62 14.49 29.65 14.65 29.69 14.81C29.72 14.97 29.75 15.13 29.77 15.29C29.79 15.45 29.8 15.62 29.81 15.78C29.83 15.94 29.83 16.11 29.83 16.27C29.83 16.43 29.83 16.6 29.81 16.76C29.8 16.92 29.79 17.09 29.77 17.25C29.75 17.41 29.72 17.57 29.69 17.73C29.65 17.89 29.62 18.05 29.57 18.21C29.53 18.37 29.49 18.53 29.43 18.68C29.38 18.84 29.32 18.99 29.26 19.14C29.2 19.29 29.13 19.44 29.06 19.59C28.98 19.73 28.91 19.88 28.83 20.02C28.74 20.16 28.66 20.3 28.57 20.44C28.48 20.57 28.38 20.7 28.28 20.83C28.18 20.96 28.08 21.09 27.97 21.21C27.86 21.34 27.75 21.46 27.63 21.57C27.52 21.69 27.4 21.8 27.28 21.91C27.15 22.02 27.03 22.12 26.9 22.22C26.77 22.32 26.63 22.41 26.5 22.5C26.36 22.59 26.22 22.68 26.08 22.76C25.94 22.84 25.8 22.92 25.65 22.99C25.5 23.07 25.35 23.13 25.2 23.2C25.05 23.26 24.9 23.32 24.74 23.37C24.59 23.42 24.43 23.47 24.27 23.51C24.11 23.55 23.96 23.59 23.8 23.62C23.63 23.66 23.47 23.68 23.31 23.7C23.15 23.72 22.99 23.74 22.82 23.75C22.66 23.76 22.5 23.77 22.33 23.77C22.17 23.77 22.01 23.76 21.84 23.75C21.68 23.74 21.52 23.72 21.35 23.7C21.19 23.68 21.03 23.66 20.87 23.62C20.71 23.59 20.55 23.55 20.39 23.51C20.23 23.47 20.08 23.42 19.92 23.37C19.77 23.32 19.61 23.26 19.46 23.2C19.31 23.13 19.16 23.07 19.02 22.99C18.87 22.92 18.73 22.84 18.58 22.76C18.44 22.68 18.3 22.59 18.17 22.5C18.03 22.41 17.9 22.32 17.77 22.22C17.64 22.12 17.51 22.02 17.39 21.91C17.27 21.8 17.15 21.69 17.03 21.57C16.92 21.46 16.8 21.34 16.7 21.21C16.59 21.09 16.48 20.96 16.38 20.83C16.28 20.7 16.19 20.57 16.1 20.44C16.01 20.3 15.92 20.16 15.84 20.02C15.76 19.88 15.68 19.73 15.61 19.59C15.54 19.44 15.47 19.29 15.41 19.14C15.34 18.99 15.29 18.84 15.23 18.68C15.18 18.53 15.13 18.37 15.09 18.21C15.05 18.05 15.01 17.89 14.98 17.73C14.95 17.57 14.92 17.41 14.9 17.25C14.88 17.09 14.86 16.92 14.85 16.76C14.84 16.6 14.83 16.43 14.83 16.27C14.83 16.11 14.84 15.94 14.85 15.78C14.86 15.62 14.88 15.45 14.9 15.29C14.92 15.13 14.95 14.97 14.98 14.81C15.01 14.65 15.05 14.49 15.09 14.33C15.13 14.17 15.18 14.02 15.23 13.86C15.28 13.71 15.34 13.55 15.4 13.4C15.47 13.25 15.53 13.1 15.61 12.95C15.68 12.81 15.76 12.66 15.84 12.52C15.92 12.38 16.01 12.24 16.1 12.11C16.19 11.97 16.28 11.84 16.38 11.71C16.48 11.58 16.59 11.45 16.69 11.33C16.8 11.2 16.91 11.08 17.03 10.97C17.14 10.85 17.26 10.74 17.39 10.63C17.51 10.53 17.64 10.42 17.77 10.32C17.9 10.22 18.03 10.13 18.17 10.04C18.3 9.95 18.44 9.86 18.58 9.78C18.72 9.69 18.87 9.62 19.01 9.55C19.16 9.47 19.31 9.41 19.46 9.34C19.61 9.28 19.77 9.22 19.92 9.17C20.08 9.12 20.23 9.07 20.39 9.03C20.55 8.98 20.71 8.95 20.87 8.92C21.03 8.88 21.19 8.86 21.35 8.84C21.51 8.81 21.68 8.8 21.84 8.79C22 8.78 22.17 8.77 22.33 8.77L22.33 8.77ZM15.08 24.73L29.59 24.73L29.59 28.12L26.2 28.12C26.69 31.51 29.59 33.44 32.98 34.89L11.69 34.89C15.08 33.44 17.98 31.51 18.46 28.12L15.08 28.12L15.08 24.73ZM6.85 36.34L37.81 36.34L37.81 42.15L6.85 42.15Z`,
+  R: `M6.94 7.32L15.17 7.32L15.17 13.12L19.04 13.12L19.04 7.32L25.81 7.32L25.81 13.12L29.68 13.12L29.68 7.32L37.9 7.32L37.9 18.93L33.55 18.93L33.55 34.89L11.3 34.89L11.3 18.93L6.94 18.93L6.94 7.32ZM6.94 36.34L37.9 36.34L37.9 42.15L6.94 42.15Z`,
+  B: `M22.39 4.42C32.07 11.19 34.49 20.38 29.65 27.64L25.3 27.64L31.1 15.54L27.72 13.61L20.94 27.64L15.14 27.64C10.3 20.38 12.72 11.19 22.39 4.42ZM13.69 29.09L31.1 29.09L34 34.89L10.78 34.89L13.69 29.09ZM6.91 36.34L37.87 36.34L37.87 42.15L6.91 42.15Z`,
+  N: `M22.36 4.9L27.69 8.77C35.91 13.12 37.84 23.77 36.88 34.89L12.69 34.89C13.17 29.57 19.95 27.64 21.4 22.32L15.11 26.67L8.34 25.22L5.92 19.9L14.62 11.67L22.36 4.9ZM6.88 36.34L37.84 36.34L37.84 42.15L6.88 42.15Z`,
+  Q: `M6.01 10.22L14.71 17.96L22.45 4.9L30.19 17.96L38.9 10.22L32.61 27.64L12.3 27.64L6.01 10.22ZM13.75 29.09L31.16 29.09L34.06 34.89L10.84 34.89L13.75 29.09ZM6.97 36.34L37.93 36.34L37.93 42.15L6.97 42.15Z`,
+  K: `M22.48 3.45L26.84 8.29L22.48 13.12L18.13 8.29L22.48 3.45ZM9.42 14.09L15.71 14.09L15.71 17.96L19.58 17.96L19.58 14.09L25.39 14.09L25.39 17.96L29.26 17.96L29.26 14.09L35.55 14.09L32.16 27.64L12.81 27.64L9.42 14.09ZM13.78 29.09L31.19 29.09L34.09 34.89L10.87 34.89L13.78 29.09ZM7 36.34L37.96 36.34L37.96 42.15L7 42.15Z`,
 };
+const DETAILS = { N: `<circle cx="20.4" cy="14.1" r="1.55"/>` };
+const RUX_MARK = `M0 0L16 0L16 14.4L24 14.4L24 0L40 0L40 14.4L48 14.4L48 0L64 0L64 25.6L56 25.6L56 52.8L64 52.8L64 64L0 64L0 52.8L8 52.8L8 25.6L0 25.6L0 0Z`;
+const RUX_CUT = `M39.6 34.8a7.6 7.6 0 1 1-15.2 0a7.6 7.6 0 1 1 15.2 0ZM28.8 40L35.2 40C35.2 51.2 38.4 57.6 44 64L20 64C25.6 57.6 28.8 51.2 28.8 40ZM23.2 42L40.8 42L40.8 46L23.2 46Z`;
+const RUX_WORD = `M0 0L30 0L30 24.5L23.5 24.5L31 40L20 40L12.75 24.5L9.5 24.5L9.5 40L0 40L0 0ZM9.5 8.5L9.5 16L20.5 16L20.5 8.5L9.5 8.5ZM38 0L47.5 0L47.5 31.5L59.5 31.5L59.5 0L69 0L69 40L38 40L38 0ZM74.5 0L85.75 0L93 13L100.25 0L111.5 0L99.25 20L111.5 40L100.25 40L93 27L85.75 40L74.5 40L86.75 20L74.5 0Z`;
 document.body.insertAdjacentHTML("afterbegin",
-  `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${Object.entries(SHAPES).map(([k, s]) =>
-    `<symbol id="p-${k}" viewBox="0 0 45 45"><g style="fill:var(--pf);stroke:var(--ps);stroke-width:1.4;stroke-linejoin:round">${s.body}</g><g style="fill:none;stroke:var(--pd);stroke-width:1.1;stroke-linecap:round">${s.det}</g></symbol>`).join("")}</defs></svg>`);
+  `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <mask id="rux-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><path d="${RUX_CUT}" fill="#000"/></mask>
+    <symbol id="rux-mark" viewBox="0 0 64 64"><path d="${RUX_MARK}" fill="currentColor" mask="url(#rux-cut)"/></symbol>
+    <symbol id="rux-word" viewBox="0 0 111.5 40"><path d="${RUX_WORD}" fill="currentColor" fill-rule="evenodd"/></symbol>
+    ${Object.entries(SHAPES).map(([k, d]) =>
+    `<symbol id="p-${k}" viewBox="0 0 45 45"><path d="${d}" style="fill:var(--pf);stroke:var(--ps);stroke-width:1.1;stroke-linejoin:round"/><g style="fill:var(--pd)">${DETAILS[k] || ""}</g></symbol>`).join("")}</defs></svg>`);
+const markSVG = (cls = "") => `<svg class="mark ${cls}" viewBox="0 0 64 64" aria-hidden="true"><use href="#rux-mark"/></svg>`;
 const pieceSVG = p => `<svg viewBox="0 0 45 45" aria-hidden="true"><use href="#p-${p[1]}"/></svg>`;
 
 const OPENINGS = [
@@ -100,7 +101,7 @@ const LEVELS = {
 };
 
 function askLevel(opts) {
-  openModal(`<h3 class="serif">Darajani tanlang</h3><p class="muted">Kompyuter qanchalik kuchli bo'lsin?</p>
+  openModal(`<h3 class="display">Darajani tanlang</h3><p class="muted">Kompyuter qanchalik kuchli bo'lsin?</p>
     <div class="levels">${Object.entries(LEVELS).map(([k, l]) => `<button class="level" data-l="${k}"><b>${l.label}</b><small>${l.desc}</small><em>${l.rating}</em></button>`).join("")}</div>
     <button class="btn ghost" id="lvl-cancel">Bekor qilish</button>`);
   $$("#modal-box [data-l]").forEach(b => b.onclick = () => askTime({ ...opts, level: b.dataset.l }));
@@ -110,7 +111,7 @@ function askLevel(opts) {
 const TIMES = [1, 3, 5, 10, 15, 30];
 const timeName = m => (m < 3 ? "Bullet" : m <= 5 ? "Blitz" : m <= 15 ? "Rapid" : "Klassik");
 function askTime(opts) {
-  openModal(`<h3 class="serif">Vaqtni tanlang</h3><p class="muted">Har bir o'yinchiga necha daqiqa</p>
+  openModal(`<h3 class="display">Vaqtni tanlang</h3><p class="muted">Har bir o'yinchiga necha daqiqa</p>
     <div class="times">${TIMES.map((m, k) => `<button class="time${m === opts.minutes ? " on" : ""}" data-k="${k}"><b>${m} daqiqa</b><small>${timeName(m)}</small></button>`).join("")}</div>
     <div class="btn-row center"><button class="btn ghost" id="time-back">← Orqaga</button></div>`);
   $$("#modal-box [data-k]").forEach(b => b.onclick = () => {
@@ -265,7 +266,7 @@ function onClick(s) {
 function askPromo(ms) {
   G.pending = ms;
   const color = G.st.turn;
-  openModal(`<h3 class="serif">Piyodani almashtiring</h3><div class="promo">${["Q", "R", "B", "N"].map(t => `<button data-p="${t}"><span class="pc ${color}">${pieceSVG(color + t)}</span></button>`).join("")}</div>`);
+  openModal(`<h3 class="display">Piyodani almashtiring</h3><div class="promo">${["Q", "R", "B", "N"].map(t => `<button data-p="${t}"><span class="pc ${color}">${pieceSVG(color + t)}</span></button>`).join("")}</div>`);
   $$("#modal-box [data-p]").forEach(b => b.onclick = () => {
     const m = ms.find(x => x.promo === b.dataset.p);
     G.pending = null; closeModal(); play(m);
@@ -343,12 +344,10 @@ function confetti() {
   if (reduceMotion()) return;
   const wrap = document.createElement("div");
   wrap.className = "confetti";
-  const chars = ["♔", "♕", "♖", "♗", "♘", "♙", "✦"];
-  for (let i = 0; i < 46; i++) {
+    for (let i = 0; i < 46; i++) {
     const s = document.createElement("span");
-    s.textContent = chars[i % chars.length];
     s.style.left = Math.random() * 100 + "%";
-    s.style.fontSize = 14 + Math.random() * 22 + "px";
+    s.style.width = s.style.height = 9 + Math.random() * 14 + "px";
     s.style.animationDuration = 2.2 + Math.random() * 2 + "s";
     s.style.animationDelay = Math.random() * 0.8 + "s";
     s.style.setProperty("--dx", (Math.random() * 160 - 80) + "px");
@@ -369,14 +368,14 @@ function finish(text, kind) {
   if (G.over) return;
   G.over = true; stopTick(); render();
   if (kind === "win") confetti();
-  const title = kind === "win" ? "G'alaba" : kind === "lose" ? "Mag'lubiyat" : "Durang";
+  const title = kind === "win" ? "G'alaba" : kind === "lose" ? "Bu partiya ketdi" : "Durang";
   let ratingLine = "";
   if (G.mode === "ai" && !G.puzzle) {
     const delta = recordGame(kind, text);
     ratingLine = `<p class="delta ${delta >= 0 ? "up" : "down"}">Reyting ${delta >= 0 ? "+" : "−"}${Math.abs(delta)} → <b>${getProfile().rating}</b></p>`;
   }
-  openModal(`<span class="trophy ${kind}">${kind === "win" ? "♔" : kind === "lose" ? "♚" : "½"}</span><h3 class="serif">${title}</h3><p class="muted">${text}</p>${ratingLine}
-    <div class="btn-row center"><button class="btn gold" id="m-again">Yangi o'yin</button><button class="btn ghost" id="m-lobby">Lobbiga</button></div>`);
+  openModal(`<span class="trophy ${kind}">${kind === "draw" ? "½" : markSVG()}</span><h3 class="display">${title}</h3><p class="muted">${text}</p>${ratingLine}
+    <div class="btn-row center"><button class="btn primary" id="m-again">Yangi o'yin</button><button class="btn ghost" id="m-lobby">Lobbiga</button></div>`);
   $("#m-again").onclick = () => { closeModal(); startFrom(G); };
   $("#m-lobby").onclick = () => { closeModal(); show("lobby"); };
 }
@@ -414,9 +413,9 @@ function solved() {
   confetti();
   const hasNext = idx + 1 < PUZZLES[level].length;
   const count = (solvedMap()[level] || []).length;
-  openModal(`<span class="trophy win">♔</span><h3 class="serif">Masala yechildi!</h3>
+  openModal(`<span class="trophy win">${markSVG()}</span><h3 class="display">Masala yechildi!</h3>
     <p class="muted">${LEVELS[level].label} daraja · ${count}/${PUZZLES[level].length} masala yechildi</p>
-    <div class="btn-row center">${hasNext ? `<button class="btn gold" id="m-next">Keyingi masala →</button>` : ""}<button class="btn ghost" id="m-list">Masalalar</button></div>`);
+    <div class="btn-row center">${hasNext ? `<button class="btn primary" id="m-next">Keyingi masala →</button>` : ""}<button class="btn ghost" id="m-list">Masalalar</button></div>`);
   if (hasNext) $("#m-next").onclick = () => { closeModal(); startPuzzle(level, idx + 1); };
   $("#m-list").onclick = () => { closeModal(); showPuzzles(level); };
 }
@@ -505,9 +504,9 @@ function ratingChart(r) {
   const line = pts.map(p => p.join(",")).join(" ");
   const area = `${pad},${H - pad} ${line} ${W - pad},${H - pad}`;
   const last = pts[pts.length - 1];
-  return `<svg viewBox="0 0 ${W} ${H}" class="chart"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b13b" stop-opacity=".4"/><stop offset="1" stop-color="#d9b13b" stop-opacity="0"/></linearGradient></defs>
-    <polygon points="${area}" fill="url(#cg)"/><polyline points="${line}" fill="none" stroke="#d9b13b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" class="chart-line"/>
-    <circle cx="${last[0]}" cy="${last[1]}" r="5" fill="#d9b13b"/><text x="${pad}" y="12" fill="#8d8573" font-size="11">${max - 10}</text><text x="${pad}" y="${H - 4}" fill="#8d8573" font-size="11">${min + 10}</text></svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="chart"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--accent)" stop-opacity=".4"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></linearGradient></defs>
+    <polygon points="${area}" fill="url(#cg)"/><polyline points="${line}" fill="none" style="stroke:var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" class="chart-line"/>
+    <circle cx="${last[0]}" cy="${last[1]}" r="5" style="fill:var(--accent)"/><text x="${pad}" y="12" style="fill:var(--muted)" font-size="11">${max - 10}</text><text x="${pad}" y="${H - 4}" style="fill:var(--muted)" font-size="11">${min + 10}</text></svg>`;
 }
 
 function showProfile() {
@@ -569,12 +568,12 @@ function showProfile() {
       <div class="stat-tile donut"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" class="ring-bg"/><circle cx="50" cy="50" r="40" class="ring-fg" stroke-dasharray="${(pct / 100) * C} ${C}"/></svg><div><b>${pct}%</b><small>g'alaba</small></div></div>
     </section>
     <section class="pf-grid">
-      <div class="panel pf-wide"><h3 class="serif">Reyting dinamikasi</h3>${ratingChart(p.ratings)}</div>
-      <div class="panel"><h3 class="serif">Ketma-ket g'alaba</h3><div class="streak"><div><b>${cur}</b><small>Hozirgi</small></div><div><b>${best}</b><small>Eng yaxshi</small></div></div>
-        <h3 class="serif" style="margin-top:16px">Masalalar</h3>${puzzleRows}</div>
-      <div class="panel"><h3 class="serif">Daraja bo'yicha natija</h3>${levelRows}<small class="muted">G'alaba / Durang / Mag'lubiyat</small></div>
-      <div class="panel pf-wide"><h3 class="serif">Yutuqlar</h3><div class="badges">${badges.map(b => `<div class="badge${b[3] ? " on" : ""}" title="${b[2]}"><span>${b[0]}</span><b>${b[1]}</b><small>${b[2]}</small></div>`).join("")}</div></div>
-      <div class="panel pf-wide"><h3 class="serif">So'nggi o'yinlar</h3>${rows}</div>
+      <div class="panel pf-wide"><h3 class="display">Reyting dinamikasi</h3>${ratingChart(p.ratings)}</div>
+      <div class="panel"><h3 class="display">Ketma-ket g'alaba</h3><div class="streak"><div><b>${cur}</b><small>Hozirgi</small></div><div><b>${best}</b><small>Eng yaxshi</small></div></div>
+        <h3 class="display" style="margin-top:16px">Masalalar</h3>${puzzleRows}</div>
+      <div class="panel"><h3 class="display">Daraja bo'yicha natija</h3>${levelRows}<small class="muted">G'alaba / Durang / Mag'lubiyat</small></div>
+      <div class="panel pf-wide"><h3 class="display">Yutuqlar</h3><div class="badges">${badges.map(b => `<div class="badge${b[3] ? " on" : ""}" title="${b[2]}"><span>${b[0]}</span><b>${b[1]}</b><small>${b[2]}</small></div>`).join("")}</div></div>
+      <div class="panel pf-wide"><h3 class="display">So'nggi o'yinlar</h3>${rows}</div>
     </section>
     <button class="btn ghost pf-reset" id="pf-reset">Profil ma'lumotlarini tozalash</button>`;
   $("#pf-form").onsubmit = e => {
@@ -599,7 +598,7 @@ function showHistory() {
     const [label, cls] = RES[x.res];
     return `<div class="gr" data-game="${x.ts}"><span class="dot-c ${x.color}"></span><b>${LEVELS[x.level].label}</b><small>${fmtDate(x.ts)} · ${x.minutes} daqiqa · ${Math.ceil(x.plies / 2)} yurish</small><em class="tag ${cls}">${label}</em><span class="${x.delta > 0 ? "pos" : x.delta < 0 ? "neg" : ""}">${x.delta > 0 ? "+" : x.delta < 0 ? "−" : ""}${Math.abs(x.delta)}</span></div>`;
   }).join("") || `<p class="muted empty-note">Hali o'yin o'ynalmagan.</p>`;
-  openModal(`<h3 class="serif">O'yinlar tarixi</h3><p class="muted">Ko'rish uchun o'yinni bosing</p><div class="history">${rows}</div><button class="btn ghost" id="h-close">Yopish</button>`);
+  openModal(`<h3 class="display">O'yinlar tarixi</h3><p class="muted">Ko'rish uchun o'yinni bosing</p><div class="history">${rows}</div><button class="btn ghost" id="h-close">Yopish</button>`);
   $("#h-close").onclick = closeModal;
 }
 
@@ -682,6 +681,7 @@ document.addEventListener("keydown", e => {
 
 // ---------- sozlamalar ----------
 const BOARDS = {
+  rux:      { n: "Rux",      l: "#F2E3DF", d: "#B9727F" },
   klassik:  { n: "Klassik",  l: "#f0dfb8", d: "#a07850" },
   yashil:   { n: "Yashil",   l: "#eeeed2", d: "#769656" },
   okean:    { n: "Okean",    l: "#dee3e6", d: "#7f9cb0" },
@@ -690,15 +690,21 @@ const BOARDS = {
   yoqut:    { n: "Yoqut",    l: "#f4ddd0", d: "#b4574b" },
 };
 const PIECE_SETS = {
-  klassik: { n: "Klassik", wf: "#fdfaf2", ws: "#16130d", wd: "#16130d", bf: "#1b1916", bs: "#000000", bd: "#f0e8d4" },
+  rux:     { n: "Rux",     wf: "#F3EFEA", ws: "#1F0A12", wd: "#1F0A12", bf: "#1F0A12", bs: "#F3EFEA", bd: "#F3EFEA" },
+  klassik: { n: "Oq-qora", wf: "#fdfaf2", ws: "#16130d", wd: "#16130d", bf: "#1b1916", bs: "#000000", bd: "#f0e8d4" },
   oltin:   { n: "Oltin",   wf: "#f7e4a0", ws: "#4d3a07", wd: "#4d3a07", bf: "#2b2112", bs: "#120c02", bd: "#e5bf4a" },
   muz:     { n: "Muz",     wf: "#eaf5ff", ws: "#0b2a4a", wd: "#0b2a4a", bf: "#16314f", bs: "#04101e", bd: "#a9d6ff" },
   qizil:   { n: "Yoqut",   wf: "#fff1ee", ws: "#5a1410", wd: "#5a1410", bf: "#5a1a16", bs: "#240705", bd: "#ffb9ad" },
 };
 const SET_KEY = "shaxmat.settings";
-const defSettings = () => ({ board: "klassik", pieces: "klassik", coords: true, anim: true, hints: true });
+const defSettings = () => ({ v: 2, board: "rux", pieces: "rux", coords: true, anim: true, hints: true });
 function getSettings() {
-  try { return { ...defSettings(), ...(JSON.parse(localStorage.getItem(SET_KEY)) || {}) }; } catch { return defSettings(); }
+  try {
+    const saved = JSON.parse(localStorage.getItem(SET_KEY)) || {};
+    // brend yangilanishi: eski standart ("klassik") tanlovni Rux'ga o'tkazamiz
+    if (saved.v !== 2) { if (saved.board === "klassik") delete saved.board; if (saved.pieces === "klassik") delete saved.pieces; }
+    return { ...defSettings(), ...saved };
+  } catch { return defSettings(); }
 }
 function setThemeVars(el, b, ps) {
   el.style.setProperty("--light", b.l); el.style.setProperty("--dark", b.d);
@@ -706,7 +712,7 @@ function setThemeVars(el, b, ps) {
 }
 function applySettings() {
   const s = getSettings();
-  setThemeVars(document.documentElement, BOARDS[s.board] || BOARDS.klassik, PIECE_SETS[s.pieces] || PIECE_SETS.klassik);
+  setThemeVars(document.documentElement, BOARDS[s.board] || BOARDS.rux, PIECE_SETS[s.pieces] || PIECE_SETS.rux);
   document.body.classList.toggle("no-coords", !s.coords);
   document.body.classList.toggle("no-anim", !s.anim);
   document.body.classList.toggle("no-hints", !s.hints);
@@ -724,20 +730,20 @@ function showSettings() {
     return `<div class="board mini sw" style="--light:${b.l};--dark:${b.d}"></div>`;
   };
   $("#st-main").innerHTML = `
-    <header class="pz-head"><div><span class="eyebrow">SOZLAMALAR</span><h1 class="serif">Ko'rinish va o'yin</h1><p class="muted">Taxta va donalar dizaynini o'zingizga moslang. O'zgarishlar darhol saqlanadi.</p></div></header>
+    <header class="pz-head"><div><span class="eyebrow">SOZLAMALAR</span><h1 class="display">Ko'rinish va o'yin</h1><p class="muted">Taxta va donalar dizaynini o'zingizga moslang. O'zgarishlar darhol saqlanadi.</p></div></header>
     <div class="st-layout">
       <div class="st-options">
-        <div class="panel"><h3 class="serif">Taxta dizayni</h3>
+        <div class="panel"><h3 class="display">Taxta dizayni</h3>
           <div class="opt-grid" id="opt-board">${Object.entries(BOARDS).map(([k, b]) => `<button class="opt${k === s.board ? " on" : ""}" data-k="${k}">${swatch(b)}<b>${b.n}</b><span class="tick">✓</span></button>`).join("")}</div></div>
-        <div class="panel"><h3 class="serif">Donalar rangi</h3>
+        <div class="panel"><h3 class="display">Donalar rangi</h3>
           <div class="opt-grid four" id="opt-pieces">${Object.entries(PIECE_SETS).map(([k, p]) => `<button class="opt${k === s.pieces ? " on" : ""}" data-k="${k}"><div class="pset" style="--wf:${p.wf};--ws:${p.ws};--wd:${p.wd};--bf:${p.bf};--bs:${p.bs};--bd:${p.bd};background:${BOARDS[s.board].d}"><span class="pc w">${pieceSVG("wN")}</span><span class="pc b">${pieceSVG("bQ")}</span></div><b>${p.n}</b><span class="tick">✓</span></button>`).join("")}</div></div>
-        <div class="panel"><h3 class="serif">Qo'shimcha</h3>
+        <div class="panel"><h3 class="display">Qo'shimcha</h3>
           ${[["coords", "Koordinatalarni ko'rsatish", "Taxta chetida harf va raqamlar"], ["hints", "Yurish ko'rsatkichlari", "Tanlangan donaning mumkin bo'lgan yurishlari"], ["anim", "Animatsiyalar", "Dona sirpanishi va sahifa effektlari"]].map(([k, t, d]) =>
             `<label class="switch-row"><div><b>${t}</b><small>${d}</small></div><span class="switch"><input type="checkbox" data-sw="${k}" ${s[k] ? "checked" : ""}><i></i></span></label>`).join("")}
         </div>
         <button class="btn ghost" id="st-reset">Standart holatga qaytarish</button>
       </div>
-      <div class="st-preview panel"><h3 class="serif">Ko'rinish</h3><div class="board" id="st-board"></div><small class="muted">Namuna: ot yurishlari ko'rsatilgan</small></div>
+      <div class="st-preview panel"><h3 class="display">Ko'rinish</h3><div class="board" id="st-board"></div><small class="muted">Namuna: ot yurishlari ko'rsatilgan</small></div>
     </div>`;
   const drawPreview = () => {
     const st = parseFEN("r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 1");
@@ -813,7 +819,7 @@ $("#a-draw").onclick = () => {
   if (cp < 150) { addMsg("them", "ALISHER K.", "Durang — rozi."); finish("Durang taklifi qabul qilindi", "draw"); }
   else { addMsg("them", "ALISHER K.", "Yo'q, davom etamiz."); toast("Rakib durangni rad etdi"); }
 };
-$("#btn-theme").onclick = () => { document.body.classList.toggle("light-ui"); };
+$("#btn-theme").onclick = () => { document.body.classList.toggle("dark-ui"); };
 $("#chat-form").onsubmit = e => {
   e.preventDefault();
   const v = $("#chat-in").value.trim();

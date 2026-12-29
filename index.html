@@ -3,10 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shaxmat Uyi</title>
+<title>Rux — shaxmat uyi</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1F0A12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,7 +16,7 @@
 <!-- ================= LOBBY ================= -->
 <section id="lobby" class="view">
   <aside class="sidebar">
-    <div class="logo" data-go="lobby"><span class="logo-mark">♜</span> Shaxmat Uyi</div>
+    <div class="logo" data-go="lobby" aria-label="Rux — shaxmat uyi"><svg class="mark" viewBox="0 0 64 64"><use href="#rux-mark"/></svg><span><svg class="word" viewBox="0 0 111.5 40"><use href="#rux-word"/></svg><small>shaxmat uyi</small></span></div>
     <nav>
       <a class="nav-item active" data-go="lobby"><i>♞</i>O'yin</a>
       <a class="nav-item" data-go="puzzles"><i>◈</i>Masalalar</a>
@@ -23,7 +25,7 @@
       <a class="nav-item" data-go="profile"><i>◉</i>Profil</a>
       <a class="nav-item" data-go="settings"><i>⚙</i>Sozlamalar</a>
     </nav>
-    <div class="me-card" data-go="profile"><span class="avatar gold me-av">SZ</span><div><b class="me-name">Siz</b><small>Reyting 1888</small></div></div>
+    <div class="me-card" data-go="profile"><span class="avatar accent me-av">SZ</span><div><b class="me-name">Siz</b><small>Reyting 1888</small></div></div>
   </aside>
 
   <main class="lobby-main">
@@ -35,10 +37,10 @@
     <div class="hero">
       <div class="hero-text">
         <span class="eyebrow">O'YIN XONASI</span>
-        <h2 class="serif">Har bir yurish —<br><em>san'at asari</em></h2>
-        <p>Real o'yinchilar bilan reytingli bellashing yoki kompyuterga qarshi mashq qiling.</p>
+        <h2 class="display">To'g'ri<br><em>yur.</em></h2>
+        <p>Har bir partiya — bitta aniq qaror. Kompyuterga qarshi o'ynang, masala yeching, yurishlaringizni qayta ko'ring.</p>
         <div class="btn-row">
-          <button class="btn gold" id="btn-play">O'yin boshlash &nbsp;→</button>
+          <button class="btn primary" id="btn-play">O'yin boshlash &nbsp;→</button>
           <button class="btn ghost" id="btn-friend">Do'st bilan</button>
         </div>
         <div class="hero-stats">
@@ -53,11 +55,10 @@
         <span class="art-piece king pc w" id="art-king"></span>
         <span class="art-piece knight pc b" id="art-knight"></span>
         <span class="art-piece pawn pc w" id="art-pawn"></span>
-        <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i>
       </div>
     </div>
 
-    <div class="section-head"><h3 class="serif">Tezkor o'yin</h3><small class="muted">Vaqtni tanlang, qolganini biz hal qilamiz</small></div>
+    <div class="section-head"><h3 class="display">Tezkor o'yin</h3><small class="muted">Vaqtni tanlang, qolganini biz hal qilamiz</small></div>
     <div class="modes">
       <button class="mode" data-t="1" data-i="0" data-n="Bullet"><i>⚡</i><b>Bullet</b><small>1 daqiqa</small><p>Chaqmoqdek tez</p></button>
       <button class="mode" data-t="5" data-i="0" data-n="Blitz"><i>◔</i><b>Blitz</b><small>5 daqiqa</small><p>Eng mashhur format</p></button>
@@ -65,33 +66,33 @@
       <button class="mode" data-t="30" data-i="0" data-n="Klassik"><i>♖</i><b>Klassik</b><small>30 daqiqa</small><p>Chuqur strategiya</p></button>
     </div>
 
-    <div class="section-head"><h3 class="serif">Yaqinlashayotgan turnirlar</h3><a data-soon>Barchasi</a></div>
+    <div class="section-head"><h3 class="display">Yaqinlashayotgan turnirlar</h3><a data-soon>Barchasi</a></div>
     <div class="tourneys">
       <div class="tcard"><div class="date"><small>DEK</small><b>07</b></div><div class="tinfo"><b>Shanba blitz arenasi</b><small>32 / 64 o'yinchi · 3 daqiqa</small><div class="bar"><i style="width:50%"></i></div></div><button class="btn small" data-soon>Qatnashish</button></div>
       <div class="tcard"><div class="date"><small>DEK</small><b>07</b></div><div class="tinfo"><b>Haftalik rapid kubogi</b><small>Boshlanishi 20:00 · 10 daqiqa</small><div class="bar"><i style="width:78%"></i></div></div><button class="btn small" data-soon>Qatnashish</button></div>
     </div>
 
     <div class="recent">
-      <div class="section-head"><h3 class="serif">So'nggi o'yinlar</h3><a id="btn-history">Barchasi</a></div>
+      <div class="section-head"><h3 class="display">So'nggi o'yinlar</h3><a id="btn-history">Barchasi</a></div>
       <div id="recent-rows"></div>
     </div>
   </main>
 
   <aside class="lobby-right">
     <div class="panel">
-      <div class="section-head"><span class="eyebrow">✦ KUNLIK MASALA</span><span class="chip">Bugun</span></div>
+      <div class="section-head"><span class="eyebrow">KUNLIK MASALA</span><span class="chip">Bugun</span></div>
       <div class="board mini" id="puzzle-board"></div>
-      <h4 class="serif" id="pz-daily-title">—</h4>
+      <h4 class="display" id="pz-daily-title">—</h4>
       <small class="muted" id="pz-daily-sub"></small>
-      <button class="btn gold block" id="btn-puzzle">Masalani yechish</button>
+      <button class="btn primary block" id="btn-puzzle">Masalani yechish</button>
     </div>
     <div class="panel">
-      <h3 class="serif">Haftaning eng kuchlilari</h3>
+      <h3 class="display">Haftaning eng kuchlilari</h3>
       <ol class="leaders">
         <li><i>1</i><span class="avatar">AR</span><b>Aziz Rahimov</b><em>2214</em></li>
         <li><i>2</i><span class="avatar">MY</span><b>Malika Yusupova</b><em>2161</em></li>
         <li><i>3</i><span class="avatar">TG</span><b>Timur Godirov</b><em>2150</em></li>
-        <li class="me"><i>4</i><span class="avatar gold">5</span><b class="me-name">Siz</b><em class="my-rating">1888</em></li>
+        <li class="me"><i>4</i><span class="avatar accent">5</span><b class="me-name">Siz</b><em class="my-rating">1888</em></li>
         <li><i>5</i><span class="avatar">DA</span><b>Dilnoza Aliyeva</b><em>1861</em></li>
       </ol>
     </div>
@@ -101,7 +102,7 @@
 <!-- ================= MASALALAR ================= -->
 <section id="puzzles" class="view hidden">
   <aside class="sidebar">
-    <div class="logo" data-go="lobby"><span class="logo-mark">♜</span> Shaxmat Uyi</div>
+    <div class="logo" data-go="lobby" aria-label="Rux — shaxmat uyi"><svg class="mark" viewBox="0 0 64 64"><use href="#rux-mark"/></svg><span><svg class="word" viewBox="0 0 111.5 40"><use href="#rux-word"/></svg><small>shaxmat uyi</small></span></div>
     <nav>
       <a class="nav-item" data-go="lobby"><i>♞</i>O'yin</a>
       <a class="nav-item active" data-go="puzzles"><i>◈</i>Masalalar</a>
@@ -110,11 +111,11 @@
       <a class="nav-item" data-go="profile"><i>◉</i>Profil</a>
       <a class="nav-item" data-go="settings"><i>⚙</i>Sozlamalar</a>
     </nav>
-    <div class="me-card" data-go="profile"><span class="avatar gold me-av">SZ</span><div><b class="me-name">Siz</b><small>Reyting 1888</small></div></div>
+    <div class="me-card" data-go="profile"><span class="avatar accent me-av">SZ</span><div><b class="me-name">Siz</b><small>Reyting 1888</small></div></div>
   </aside>
   <main class="pz-main">
     <header class="pz-head">
-      <div><span class="eyebrow">MASALALAR</span><h1 class="serif">Mat masalalari</h1><p class="muted">Har bir darajada 20 tadan masala. Mat qiling!</p></div>
+      <div><span class="eyebrow">MASALALAR</span><h1 class="display">Mat masalalari</h1><p class="muted">Har bir darajada 20 tadan masala. Mat qiling!</p></div>
       <div class="pz-total" id="pz-total"></div>
     </header>
     <div class="pz-tabs" id="pz-tabs"></div>
@@ -125,7 +126,7 @@
 <!-- ================= PROFIL ================= -->
 <section id="profile" class="view hidden">
   <aside class="sidebar">
-    <div class="logo" data-go="lobby"><span class="logo-mark">♜</span> Shaxmat Uyi</div>
+    <div class="logo" data-go="lobby" aria-label="Rux — shaxmat uyi"><svg class="mark" viewBox="0 0 64 64"><use href="#rux-mark"/></svg><span><svg class="word" viewBox="0 0 111.5 40"><use href="#rux-word"/></svg><small>shaxmat uyi</small></span></div>
     <nav>
       <a class="nav-item" data-go="lobby"><i>♞</i>O'yin</a>
       <a class="nav-item" data-go="puzzles"><i>◈</i>Masalalar</a>
@@ -134,7 +135,7 @@
       <a class="nav-item active" data-go="profile"><i>◉</i>Profil</a>
       <a class="nav-item" data-go="settings"><i>⚙</i>Sozlamalar</a>
     </nav>
-    <div class="me-card" data-go="profile"><span class="avatar gold me-av">SZ</span><div><b class="me-name">Siz</b><small>Reyting 1888</small></div></div>
+    <div class="me-card" data-go="profile"><span class="avatar accent me-av">SZ</span><div><b class="me-name">Siz</b><small>Reyting 1888</small></div></div>
   </aside>
   <main class="pf-main" id="pf-main"></main>
 </section>
@@ -142,7 +143,7 @@
 <!-- ================= SOZLAMALAR ================= -->
 <section id="settings" class="view hidden">
   <aside class="sidebar">
-    <div class="logo" data-go="lobby"><span class="logo-mark">♜</span> Shaxmat Uyi</div>
+    <div class="logo" data-go="lobby" aria-label="Rux — shaxmat uyi"><svg class="mark" viewBox="0 0 64 64"><use href="#rux-mark"/></svg><span><svg class="word" viewBox="0 0 111.5 40"><use href="#rux-word"/></svg><small>shaxmat uyi</small></span></div>
     <nav>
       <a class="nav-item" data-go="lobby"><i>♞</i>O'yin</a>
       <a class="nav-item" data-go="puzzles"><i>◈</i>Masalalar</a>
@@ -151,7 +152,7 @@
       <a class="nav-item" data-go="profile"><i>◉</i>Profil</a>
       <a class="nav-item active" data-go="settings"><i>⚙</i>Sozlamalar</a>
     </nav>
-    <div class="me-card" data-go="profile"><span class="avatar gold me-av">SZ</span><div><b class="me-name">Siz</b><small>Reyting 1888</small></div></div>
+    <div class="me-card" data-go="profile"><span class="avatar accent me-av">SZ</span><div><b class="me-name">Siz</b><small>Reyting 1888</small></div></div>
   </aside>
   <main class="st-main" id="st-main"></main>
 </section>
@@ -159,9 +160,9 @@
 <!-- ================= GAME ================= -->
 <section id="game" class="view hidden">
   <header class="game-top">
-    <div class="logo" data-go="lobby"><span class="logo-mark">♜</span> Shaxmat Uyi</div>
+    <div class="logo" data-go="lobby" aria-label="Rux — shaxmat uyi"><svg class="mark" viewBox="0 0 64 64"><use href="#rux-mark"/></svg><span><svg class="word" viewBox="0 0 111.5 40"><use href="#rux-word"/></svg><small>shaxmat uyi</small></span></div>
     <div class="game-title"><b id="g-title">Blitz · 5+3</b><small id="g-sub">REYTINGLI O'YIN</small></div>
-    <div class="top-right"><button class="icon-btn" data-go="settings" title="Sozlamalar">⚙</button><button class="icon-btn" id="btn-theme" title="Mavzu">☼</button><span class="avatar gold me-av" data-go="profile" style="cursor:pointer">SZ</span></div>
+    <div class="top-right"><button class="icon-btn" data-go="settings" title="Sozlamalar">⚙</button><button class="icon-btn" id="btn-theme" title="Mavzu">☼</button><span class="avatar accent me-av" data-go="profile" style="cursor:pointer">SZ</span></div>
   </header>
 
   <div class="game-body">
@@ -171,7 +172,7 @@
         <div class="evalbar"><div class="evalfill" id="evalfill"></div></div>
         <div class="board" id="board"></div>
       </div>
-      <div class="player" id="p-bot"><span class="avatar gold" id="bot-av">SZ</span><div><b id="bot-name">Siz</b><small id="bot-rt">● 1888</small></div><span class="tc">5+3</span><div class="clock" id="clock-bot">05:00</div></div>
+      <div class="player" id="p-bot"><span class="avatar accent" id="bot-av">SZ</span><div><b id="bot-name">Siz</b><small id="bot-rt">● 1888</small></div><span class="tc">5+3</span><div class="clock" id="clock-bot">05:00</div></div>
     </div>
 
     <aside class="side-panel">
