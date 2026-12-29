@@ -701,8 +701,8 @@ const defSettings = () => ({ v: 2, board: "rux", pieces: "rux", coords: true, an
 function getSettings() {
   try {
     const saved = JSON.parse(localStorage.getItem(SET_KEY)) || {};
-    // brend yangilanishi: eski standart ("klassik") tanlovni Rux'ga o'tkazamiz
-    if (saved.v !== 2) { if (saved.board === "klassik") delete saved.board; if (saved.pieces === "klassik") delete saved.pieces; }
+    // brend yangilanishi: eski saqlangan taxta va donalar bir marta Rux'ga o'tkaziladi
+    if (saved.v !== 2) { delete saved.board; delete saved.pieces; }
     return { ...defSettings(), ...saved };
   } catch { return defSettings(); }
 }
